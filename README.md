@@ -134,4 +134,4 @@ The landing page is in [`site/`](site/) and is deployed with the GitHub Pages wo
 
 ## 🛠️ Built with
 
-Electron · JavaScript · HTML · CSS · Ollama
+Electron · JavaScript · HTML · CSS · Ollama · Gemma
