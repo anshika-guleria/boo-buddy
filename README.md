@@ -11,6 +11,14 @@ Boo-buddy is a floating desktop companion powered by a local AI model running on
   <b>🌙 A shy ghost · 🧡 Local AI · 🔒 Your prompts stay on your machine · ✨ Plain JavaScript</b>
 </p>
 
+<h2>🎬 Project Demo</h2>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=RCAivnaWEyQ">
+    <img src="https://img.shields.io/badge/✧_Explore_the_Demo-7F00FF?style=for-the-badge&logo=youtube&logoColor=white" alt="Explore Demo"/>
+  </a>
+</p>
+
 ---
 
 ## ✨ Contents
