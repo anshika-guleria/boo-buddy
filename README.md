@@ -67,7 +67,7 @@ Download an installer from [Releases](https://github.com/anshika-guleria/beo-bud
 
 Boo-buddy is a floating desktop ghost with six friends: **Boo-ddy** (pink and shy), **Violet** (lavender), **Pumpkin** (autumn orange), **Batty** (spooky blue), **Cozy** (comforting green), and **Whisper** (quiet berry). Each has colorful Día de los Muertos sugar-skull art and a classic-face version.
 
-Click Boo-buddy to chat, or drag it to a new spot. It checks in at adjustable intervals and wanders after the window has stayed still for five minutes. Its moods include cheery, sleepy, spooked, lonely, proud, spooky, and marigold; they respond to the time and your interactions. Sharing clipboard text containing a recognized win-related word can also trigger its proud mood. The tray lets you pick a mood, set quiet hours, mute Boo-buddy, and choose when it checks in. If the local Ollama model cannot be reached, Boo-buddy displays a message so you know why it is quiet.
+Click Boo-buddy to chat, or drag it to a new spot. It checks in at adjustable intervals and wanders after the window has stayed still for five minutes. Its moods include cheery, sleepy, spooked, lonely, proud, spooky, and marigold; they respond to the time and your interactions. Sharing clipboard text containing a recognized win-related word can also trigger its proud mood. Click or right-click the Boo-buddy tray icon to open its menu and pick a mood, set quiet hours, mute Boo-buddy, or choose when it checks in. If the local Ollama model cannot be reached, Boo-buddy displays a message so you know why it is quiet.
 
 ### Controls
 

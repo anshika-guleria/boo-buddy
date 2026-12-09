@@ -1,10 +1,10 @@
 const { CHARACTERS, MODEL_NAMES, MOOD_STYLES } = require('./constants');
+const path = require('node:path');
 
 function createTrayManager({
   app,
   Tray,
   Menu,
-  nativeImage,
   state,
   saveSettings,
   updateMood,
@@ -70,10 +70,10 @@ function createTrayManager({
   }
 
   function createTray() {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="#f8f6ff" stroke="#9f88d9" stroke-width="1.5" d="M5 15a11 11 0 0 1 22 0v12c-3-3-5-3-7 0-3-3-5-3-7 0-3-3-5-3-8 0z"/><ellipse fill="#2b2350" cx="12" cy="15" rx="1.5" ry="2.5"/><ellipse fill="#2b2350" cx="20" cy="15" rx="1.5" ry="2.5"/></svg>';
-    const icon = nativeImage.createFromDataURL(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`);
+    const icon = path.join(__dirname, 'assets', 'tray-icon.png');
     state.window.tray = new Tray(icon);
     state.window.tray.setToolTip('Boo-buddy');
+    state.window.tray.on('click', () => state.window.tray.popUpContextMenu());
     refreshTrayMenu();
   }
 

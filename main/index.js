@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Tray, Menu, ipcMain, screen, clipboard, globalShortcut, nativeImage } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, screen, clipboard, globalShortcut } = require('electron');
 const { createSettingsStore } = require('./settings');
 const { createMoodManager } = require('./mood');
 const { createOllamaClient } = require('./ollama');
@@ -58,7 +58,6 @@ tray = createTrayManager({
   app,
   Tray,
   Menu,
-  nativeImage,
   state,
   saveSettings: settingsStore.saveSettings,
   updateMood: mood.updateMood,
