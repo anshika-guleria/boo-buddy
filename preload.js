@@ -1,5 +1,16 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
+function subscribe(channel, callback, getArguments = (args) => args) {
+  const listener = (_event, ...args) => callback(...getArguments(args));
+  ipcRenderer.on(channel, listener);
+  let subscribed = true;
+  return () => {
+    if (!subscribed) return;
+    subscribed = false;
+    ipcRenderer.removeListener(channel, listener);
+  };
+}
+
 contextBridge.exposeInMainWorld('booBuddy', {
   setMouseEvents: (ignore) => ipcRenderer.send('set-mouse-events', ignore),
   setWhisperActive: (active) => ipcRenderer.send('whisper-active', active),
@@ -12,15 +23,13 @@ contextBridge.exposeInMainWorld('booBuddy', {
   whisper: (text) => ipcRenderer.invoke('whisper', text),
   checkOllama: () => ipcRenderer.invoke('check-ollama'),
   interact: () => ipcRenderer.send('interaction'),
-  openWhisper: () => ipcRenderer.send('open-whisper'),
-  onSay: (callback) => ipcRenderer.on('say', (_event, payload) => callback(payload)),
-  onMood: (callback) => ipcRenderer.on('mood', (_event, mood) => callback(mood)),
-  onCharacter: (callback) => ipcRenderer.on('character', (_event, character) => callback(character)),
-  onNextCharacterShortcut: (callback) => ipcRenderer.on('next-character-shortcut', callback),
-  onToggleMasksShortcut: (callback) => ipcRenderer.on('toggle-masks-shortcut', callback),
-  onFestivalToggleShortcut: (callback) => ipcRenderer.on('festival-toggle-shortcut', callback),
-  onOnboarding: (callback) => ipcRenderer.on('onboarding', (_event, payload) => callback(payload)),
-  onLonely: (callback) => ipcRenderer.on('lonely', callback),
-  onReturnFromLonely: (callback) => ipcRenderer.on('return-from-lonely', callback),
-  onOpenWhisper: (callback) => ipcRenderer.on('open-whisper', callback)
+  onSay: (callback) => subscribe('say', callback, ([payload]) => [payload]),
+  onMood: (callback) => subscribe('mood', callback, ([mood]) => [mood]),
+  onCharacter: (callback) => subscribe('character', callback, ([character]) => [character]),
+  onNextCharacterShortcut: (callback) => subscribe('next-character-shortcut', callback),
+  onToggleMasksShortcut: (callback) => subscribe('toggle-masks-shortcut', callback),
+  onFestivalToggleShortcut: (callback) => subscribe('festival-toggle-shortcut', callback),
+  onOnboarding: (callback) => subscribe('onboarding', callback, ([payload]) => [payload]),
+  onLonely: (callback) => subscribe('lonely', callback),
+  onReturnFromLonely: (callback) => subscribe('return-from-lonely', callback)
 });

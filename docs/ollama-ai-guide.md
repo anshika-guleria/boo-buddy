@@ -43,9 +43,10 @@ or perform other actions on your computer. Use the tray menu and keyboard
 shortcuts for Boo-buddy's built-in controls. Its answers come from your local
 model, so they can be mistaken; check important information.
 
-Ollama is required for Boo-buddy's generated replies. Boo-buddy does not replace
-failed or unusable model replies with prewritten quips. When a whisper cannot
-get a reply, the chat shows an error so you can check Ollama and try again.
+Ollama is required for Boo-buddy's generated replies. If a startup greeting or
+check-in fails, Boo-buddy displays a fixed message explaining that it cannot
+reach Ollama. If a whisper fails, the chat shows an error so you can check
+Ollama and try again.
 
 ## Install and start Ollama
 
@@ -77,7 +78,7 @@ already running.
 
 ### Run from the project folder
 
-Install [Node.js 20 or newer](https://nodejs.org/) first. Open a terminal in
+Install [Node.js 22](https://nodejs.org/) first. Open a terminal in
 the Boo-buddy project folder and run:
 
 ```sh
@@ -157,9 +158,9 @@ topics. As with any language model, its wording and exact behavior can vary.
 4. If Ollama is not running, start it with `ollama serve`.
 5. Reopen Boo-buddy or send another whisper.
 
-Boo-buddy contacts Ollama at `http://localhost:11434`. If it cannot connect
-after retrying, or the model returns an unusable answer, it shows an error
-instead of a prewritten response.
+Boo-buddy contacts Ollama at `http://localhost:11434`. A failed whisper appears
+as a chat error; failed startup greetings and check-ins display the fixed
+Ollama status message.
 
 ### `ollama` or `npm` is not recognized
 

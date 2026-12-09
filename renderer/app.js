@@ -10,14 +10,7 @@ const petName = document.getElementById('pet-name');
 const characterImage = document.getElementById('character-art');
 const candleButton = document.getElementById('candle-button');
 const shortcutHelp = document.getElementById('shortcut-help');
-const friendNames = {
-  'ghost-1': 'Boo-ddy',
-  'ghost-2': 'Violet',
-  'ghost-3': 'Pumpkin',
-  'ghost-4': 'Batty',
-  'ghost-5': 'Cozy',
-  'ghost-6': 'Whisper'
-};
+let friendNames = {};
 let dragPointer = null;
 let suppressGhostClick = false;
 let paintedMasksEnabled = true;
@@ -88,17 +81,26 @@ window.booBuddy.onToggleMasksShortcut(() => setMasksEnabled(!paintedMasksEnabled
 window.booBuddy.onFestivalToggleShortcut(() => setFestivalMode(!festivalModeEnabled));
 window.booBuddy.onLonely(() => { pet.classList.add('mood-lonely'); });
 window.booBuddy.onReturnFromLonely(() => { pet.classList.remove('mood-lonely'); showBubble('You came back! I saved you a tiny heart.'); });
-window.booBuddy.onOpenWhisper(openWhisperBox);
 
 window.booBuddy.onOnboarding(async ({ model }) => {
   const settings = await window.booBuddy.getSettings();
-  petName.textContent = settings.character === 'ghost' ? settings.ghostName || friendNames.ghost : friendNames[settings.character] || friendNames.ghost;
+  friendNames = Object.fromEntries(settings.characters.map(({ id, name }) => [id, name]));
   setCharacter(settings.character);
   const status = await window.booBuddy.checkOllama();
   if (!status.available) {
     onboarding.hidden = false;
-    onboarding.innerHTML = `I need Ollama to reply. Start it and try <code>ollama pull ${model}</code>. <button type="button">Got it</button>`;
-    onboarding.querySelector('button').addEventListener('click', () => { onboarding.hidden = true; });
+    const command = document.createElement('code');
+    command.textContent = `ollama pull ${model}`;
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.textContent = 'Got it';
+    dismiss.addEventListener('click', () => { onboarding.hidden = true; });
+    onboarding.replaceChildren(
+      document.createTextNode('I need Ollama to reply. Start it and try '),
+      command,
+      document.createTextNode('. '),
+      dismiss
+    );
   }
 });
 
@@ -255,7 +257,10 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !shortcutHelp.hidden) toggleShortcutHelp();
 });
 
-window.booBuddy.getSettings().then(({ character }) => setCharacter(character)).catch((error) => {
+window.booBuddy.getSettings().then(({ character, characters }) => {
+  friendNames = Object.fromEntries(characters.map(({ id, name }) => [id, name]));
+  setCharacter(character);
+}).catch((error) => {
   console.error('Could not load Boo-buddy character setting:', error);
 });
 

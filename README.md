@@ -67,7 +67,7 @@ Download an installer from [Releases](https://github.com/anshika-guleria/beo-bud
 
 Boo-buddy is a floating desktop ghost with six friends: **Boo-ddy** (pink and shy), **Violet** (lavender), **Pumpkin** (autumn orange), **Batty** (spooky blue), **Cozy** (comforting green), and **Whisper** (quiet berry). Each has colorful Día de los Muertos sugar-skull art and a classic-face version.
 
-Click Boo-buddy to chat, or drag it to a new spot. It checks in at adjustable intervals and wanders after five minutes without interaction. Its moods include cheery, sleepy, spooked, lonely, proud, spooky, and marigold; they respond to the time, your interactions, and clipboard text you choose to share. The tray lets you pick a mood, set quiet hours, mute Boo-buddy, and choose when it checks in.
+Click Boo-buddy to chat, or drag it to a new spot. It checks in at adjustable intervals and wanders after the window has stayed still for five minutes. Its moods include cheery, sleepy, spooked, lonely, proud, spooky, and marigold; they respond to the time and your interactions. Sharing clipboard text containing a recognized win-related word can also trigger its proud mood. The tray lets you pick a mood, set quiet hours, mute Boo-buddy, and choose when it checks in. If the local Ollama model cannot be reached, Boo-buddy displays a message so you know why it is quiet.
 
 ### Controls
 
@@ -131,8 +131,16 @@ The landing page is in [`site/`](site/) and is deployed with the GitHub Pages wo
 
 | File/folder | What lives there |
 |---|---|
-| `main.js` | Electron window, tray menu, settings, character selection, mood timers, local Ollama requests |
-| `preload.js` | Small, controlled IPC bridge between Electron and the UI |
+| `main/index.js` | Electron startup, app lifecycle, shortcuts, and main-process wiring |
+| `main/constants.js` | Shared model/character lists, defaults, prompts, and window constants |
+| `main/settings.js` | Settings loading and atomic file saves |
+| `main/mood.js` | Mood calculation, overrides, and quiet-hours checks |
+| `main/ollama.js` | Local Ollama requests and reply normalization |
+| `main/windowing.js` | Window creation, placement, dragging, and wandering |
+| `main/tray.js` | System-tray icon and menu |
+| `main/ipc.js` | Validated IPC handlers |
+| `main/timers.js` | Check-in and midnight timers |
+| `preload.js` | Controlled IPC bridge with removable event subscriptions |
 | `renderer/` | Pet HTML, CSS animations, renderer JavaScript, and ghost artwork |
 | `renderer/ghosts/` | Six sugar-skull designs and their classic-face versions |
 | `renderer/fonts/` | Bundled Nunito font files and their open font license |

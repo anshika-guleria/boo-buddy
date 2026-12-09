@@ -2,7 +2,7 @@
   "name": "boo-buddy",
   "version": "1.0.0",
   "description": "A shy, offline-friendly desktop ghost powered by local Ollama models.",
-  "main": "main.js",
+  "main": "main/index.js",
   "author": "Boo-buddy contributors",
   "license": "MIT",
   "scripts": {
@@ -21,7 +21,7 @@
       "output": "dist"
     },
     "files": [
-      "main.js",
+      "main/**/*",
       "preload.js",
       "renderer/**/*",
       "package.json"

@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
       - name: Check JavaScript syntax
         run: |
-          node --check main.js
+          for file in main/*.js; do node --check "$file"; done
           node --check preload.js
           node --check renderer/app.js
           node --check scripts/compare-models.js
